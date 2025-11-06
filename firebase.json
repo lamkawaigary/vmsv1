@@ -1,0 +1,13 @@
+{
+  "hosting": [
+    {
+      "site": "vmsv1",
+      "public": "out",
+      "ignore": [
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "cleanUrls": true
+    }
+  ]
+}
