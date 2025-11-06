@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import pkg from "../../package.json";
+import StatusBarClient from "@/components/StatusBarClient";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,12 +24,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const buildNumber = process.env.NEXT_PUBLIC_APP_BUILD ?? pkg.version;
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
+        <StatusBarClient build={buildNumber} />
       </body>
     </html>
   );

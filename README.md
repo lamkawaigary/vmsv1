@@ -79,7 +79,45 @@ Recommended steps:
 
 ## Optional: Firebase Hosting
 
-For full SSR Next.js apps, prefer Vercel hosting. Firebase Hosting is excellent for static sites or as a CDN for static assets, but SSR via Next.js works best on Vercel.
+For full SSR Next.js apps, prefer Vercel hosting. Firebase Hosting is excellent for static sites or as a CDN for static assets. This project supports static export so you can deploy to Firebase Hosting.
+
+### Firebase Hosting (static export)
+
+1. Install the CLI (once):
+
+```bash
+npm install -g firebase-tools
+```
+
+2. Login (opens browser):
+
+```bash
+firebase login
+# or if terminal cannot open a browser
+firebase login --no-localhost
+```
+
+3. Ensure project is set to `visitor-easy` (configured in `.firebaserc`).
+
+4. Build static export (generates `out/`):
+
+```bash
+npm run build
+```
+
+5. Configure hosting site (skip if already exists):
+
+```bash
+firebase hosting:sites:create vmsv1
+```
+
+6. Deploy to the `vmsv1` site:
+
+```bash
+firebase deploy --only hosting:vmsv1
+```
+
+The hosting config lives in `firebase.json` and deploys the static export from `out/`.
 
 ## Learn More
 
